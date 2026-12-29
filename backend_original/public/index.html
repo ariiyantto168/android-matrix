@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrix V4 | Multi-Asset Analyzer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="brand">MATRIX <span>SIGNAL</span></div><small>MULTI-ASSET • ANALYTICS DASHBOARD</small></div>
+  <div class="status"><i></i> ANALISIS TEKNIKAL</div>
+</header>
+<main>
+  <section class="controls panel">
+    <label>ASET<select id="symbol"><option>Memuat daftar aset…</option></select></label>
+    <label>TIMEFRAME<select id="interval"><option value="1min" selected>1 menit</option><option value="5min">5 menit</option><option value="15min">15 menit</option><option value="30min">30 menit</option><option value="1h">1 jam</option></select></label>
+    <button id="loadBtn">AMBIL DATA & ANALISIS</button>
+    <label class="auto-label"><span>PEMBARUAN OTOMATIS</span><span class="auto-control"><input type="checkbox" id="autoToggle" checked> Aktif tiap 60 detik</span></label>
+    <div class="auto-meta"><b id="autoStatus">AUTO: AKTIF</b><span id="countdown">Menunggu data pertama</span></div>
+  </section>
+
+  <section class="grid">
+    <article class="panel signal-card">
+      <div class="eyebrow">REKOMENDASI INDIKATOR</div>
+      <div id="signal" class="signal neutral">MENUNGGU DATA</div>
+      <div id="confidence" class="confidence">Confidence: —</div>
+      <p id="reason">Hubungkan sumber data harga untuk memulai analisis.</p>
+      <div class="mini"><span>Harga terakhir</span><b id="lastPrice">—</b></div>
+      <div class="mini"><span>Waktu candle</span><b id="lastTime">—</b></div>
+    </article>
+    <article class="panel">
+      <div class="eyebrow">RINGKASAN INDIKATOR</div>
+      <div class="metric"><span>EMA 9 / 21</span><b id="ema">—</b></div>
+      <div class="metric"><span>RSI 14</span><b id="rsi">—</b></div>
+      <div class="metric"><span>MACD</span><b id="macd">—</b></div>
+      <div class="metric"><span>Momentum</span><b id="momentum">—</b></div>
+      <div class="note">Skor adalah kekuatan kesesuaian indikator, bukan probabilitas kemenangan.</div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><div class="eyebrow">PRICE CHART</div><h2 id="chartTitle">EUR/USD</h2></div><span id="sourceLabel" class="muted">Belum ada data</span></div>
+    <canvas id="chart" height="250"></canvas>
+    <div class="legend"><span><i class="up"></i> Candle naik</span><span><i class="down"></i> Candle turun</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><div class="eyebrow">JURNAL SINYAL</div><h2>Riwayat WIN / LOSS</h2></div><button class="secondary" id="exportBtn">EXPORT CSV</button></div>
+    <p class="muted small">Simpan sinyal lalu masukkan harga saat expiry untuk menghitung hasil. Hasil tidak diverifikasi oleh broker.</p>
+    <div class="journal-actions"><button id="saveBtn" disabled>SIMPAN SINYAL SAAT INI</button><button class="secondary" id="clearBtn">HAPUS RIWAYAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Aset</th><th>Arah</th><th>Entry</th><th>Expiry</th><th>Harga akhir</th><th>Hasil</th></tr></thead><tbody id="history"><tr><td colspan="7" class="muted">Belum ada catatan.</td></tr></tbody></table></div>
+  </section>
+  <div id="message" class="message"></div>
+  <footer>Data referensi pihak ketiga • Bukan feed Stockity/OTC dan bukan sinyal resmi broker. Uji di akun demo; tidak ada jaminan hasil.</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
